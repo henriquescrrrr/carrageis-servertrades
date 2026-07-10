@@ -1,0 +1,20 @@
+name: ServerTrades
+version: ${version}
+main: pt.henrique.servertrades.ServerTrades
+api-version: "1.21"
+description: A server-side item trading plugin
+dependencies:
+  server:
+    CombatLOG:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlayerSettings:
+      load: BEFORE
+      required: false
+      join-classpath: true
+# NOTE: Paper plugins ignore a permissions: block here — the nodes below are registered
+# at runtime in ServerTrades#registerPermissions(). Kept here only as documentation.
+#   servertrades.use   -> default: true (everyone may trade)
+#   servertrades.admin -> default: op   (reload, etc.)
+
