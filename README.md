@@ -6,16 +6,16 @@ A feature-rich player trading plugin for **Paper 1.21.4** built with Java 21, Ad
 
 ## Features
 
-- 🪟 **Interactive GUI** — 36-slot inventory showing both players' offers in real time
-- 🔄 **Dual-accept system** — both players must accept; any item change resets acceptance
+**Interactive GUI** — 36-slot inventory showing both players' offers in real time
+**Dual-accept system** — both players must accept; any item change resets acceptance
 - ⏳ **Countdown confirmation** — configurable countdown before the trade executes
-- 💬 **Private trade chat** — toggle an in-trade chat channel between participants
-- 🛡️ **Combat integration** — optional [CombatLOG](https://github.com/henriquegava/CombatLOG) support to block/cancel trades during PvP
-- 🔒 **Item blacklist** — block specific materials or items with matching lore patterns
-- 💾 **Interrupted trade persistence** — items from cancelled/crashed trades are safely returned on next login
-- 🌍 **Multi-language** — ships with `en_US` and `pt_PT`, fully configurable via YAML
-- 🔊 **Configurable sounds** — every trade action has its own sound effect
-- 📋 **Trade logging** — optional server-side trade log
+**Private trade chat** — toggle an in-trade chat channel between participants
+**Combat integration** — optional [CombatLOG](https://github.com/henriquescrrrr/carrageis-combatlog) support to block/cancel trades during PvP
+**Item blacklist** — block specific materials or items with matching lore patterns
+**Interrupted trade persistence** — items from cancelled/crashed trades are safely returned on next login
+**Multi-language** — ships with `en_US` and `pt_PT`, fully configurable via YAML
+**Configurable sounds** — every trade action has its own sound effect
+**Trade logging** — optional server-side trade log
 
 ---
 
@@ -30,7 +30,7 @@ A feature-rich player trading plugin for **Paper 1.21.4** built with Java 21, Ad
 
 | Plugin | Purpose |
 |--------|---------|
-| [CombatLOG](https://github.com/henriquegava/CombatLOG) | Block/cancel trades while players are in PvP combat |
+| [CombatLOG](https://github.com/henriquescrrrr/carrageis-combatlog) | Block/cancel trades while players are in PvP combat |
 
 > The plugin compiles and runs perfectly without CombatLOG installed. Combat checks are simply skipped.
 
