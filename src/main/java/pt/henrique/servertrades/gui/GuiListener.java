@@ -5,6 +5,7 @@ import pt.henrique.servertrades.config.LangManager;
 import pt.henrique.servertrades.trade.TradeManager;
 import pt.henrique.servertrades.trade.TradeSession;
 import pt.henrique.servertrades.trade.TradeState;
+import pt.henrique.servertrades.util.ContainerItemUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
@@ -71,16 +72,20 @@ public final class GuiListener implements Listener {
             ItemStack clicked = event.getCurrentItem();
             if (clicked == null || clicked.getType() == Material.AIR) return;
 
-            // Blacklist check — material
-            if (configManager.getBlacklistedItems().contains(clicked.getType())) {
+            // Blacklist check — material and lore patterns
+            if (isBlacklisted(clicked)) {
                 player.sendMessage(langManager.getMessage(player, "item-blacklisted"));
                 return;
             }
 
-            // Blacklist check — lore patterns
-            if (configManager.isBlacklistByLoreEnabled() && isLoreBlacklisted(clicked)) {
-                player.sendMessage(langManager.getMessage(player, "item-blacklisted"));
-                return;
+            // The same rules over everything the item carries. A shulker box, a bundle or a
+            // loaded SULFUR_CUBE_BUCKET crosses the trade intact, so a blacklisted material
+            // or lore keyword inside one reaches the other player untouched.
+            for (ItemStack nested : ContainerItemUtil.flattenPayload(clicked)) {
+                if (isBlacklisted(nested)) {
+                    player.sendMessage(langManager.getMessage(player, "item-blacklisted-content"));
+                    return;
+                }
             }
 
             // Max items check
@@ -358,6 +363,12 @@ public final class GuiListener implements Listener {
         if (sound == null || sound.isEmpty()) return;
         player.playSound(player.getLocation(), sound,
                 configManager.getSoundVolume(), configManager.getSoundPitch());
+    }
+
+    private boolean isBlacklisted(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return false;
+        if (configManager.getBlacklistedItems().contains(item.getType())) return true;
+        return configManager.isBlacklistByLoreEnabled() && isLoreBlacklisted(item);
     }
 
     private boolean isLoreBlacklisted(ItemStack item) {
