@@ -1,6 +1,6 @@
 # ServerTrades
 
-A feature-rich player trading plugin for **Paper 1.21.4** built with Java 21, Adventure API (MiniMessage), and Brigadier commands.
+A feature-rich player trading plugin for **Paper 26.4 and 26.4.1** built with Java 25, Adventure API (MiniMessage), and Brigadier commands.
 
 ---
 
@@ -23,8 +23,8 @@ A feature-rich player trading plugin for **Paper 1.21.4** built with Java 21, Ad
 
 | Requirement | Version |
 |-------------|---------|
-| Paper | 1.21.4+ |
-| Java | 21+ |
+| Paper | 26.4 and 26.4.1 |
+| Java | 25+ |
 
 ### Optional Soft-Dependency
 
@@ -164,7 +164,7 @@ To test locally:
 
 ### Dependencies
 
-- `io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT` (compile-only)
+- `io.papermc.paper:paper-api:26.4.build.71-alpha` (compile-only)
 - `CombatLOG-1.0.0.jar` (compile-only, optional runtime)
 
 ---

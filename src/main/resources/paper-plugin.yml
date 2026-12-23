@@ -1,7 +1,7 @@
 name: ServerTrades
 version: ${version}
 main: pt.henrique.servertrades.ServerTrades
-api-version: "26.3"
+api-version: "26.4"
 description: A server-side item trading plugin
 dependencies:
   server:
